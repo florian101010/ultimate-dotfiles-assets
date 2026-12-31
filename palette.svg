@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="still" viewBox="0 0 640 248" width="1280" height="496" role="img" aria-labelledby="title description">
+  <title id="title">From Git status to recent commits in the command palette</title>
+  <desc id="description">An illustrated Zsh session with sample data. Run d, then filter with Alt-G. Moving from gst to glog replaces the working tree preview with recent commits. Enter inserts the selected command.</desc>
+  <style>
+    text { font: 18px ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace; fill: #cdd6f4 }
+    .key { font-size: 15px; font-weight: bold }
+    .muted { fill: #bac2de }
+    .teal { fill: #94e2d5 }
+    .pink { fill: #f5c2e7 }
+    .blue { fill: #89b4fa }
+    .green { fill: #a6e3a1 }
+    .peach { fill: #fab387 }
+    .log { opacity: 0 }
+    @media (prefers-reduced-motion: no-preference) {
+      svg:not(:target) .selection { animation: move 9s ease-in-out infinite }
+      svg:not(:target) .status { animation: first 9s linear infinite }
+      svg:not(:target) .log { animation: second 9s linear infinite }
+    }
+    @keyframes move { 0%,46%,96%,100% { transform: translateY(0) } 49%,93% { transform: translateY(35px) } }
+    @keyframes first { 0%,46%,96%,100% { opacity: 1 } 47%,95% { opacity: 0 } }
+    @keyframes second { 0%,47%,95%,100% { opacity: 0 } 49%,93% { opacity: 1 } }
+  </style>
+  <defs>
+    <linearGradient id="rail"><stop stop-color="#94e2d5"/><stop offset=".5" stop-color="#89b4fa"/><stop offset="1" stop-color="#f5c2e7"/></linearGradient>
+  </defs>
+  <rect x="1" y="1" width="638" height="246" rx="13" fill="#11111b" stroke="#45475a" stroke-width="2"/>
+  <rect x="15" y="49" width="610" height="147" rx="8" fill="#1e1e2e" stroke="#45475a"/>
+  <g transform="translate(24 26)">
+    <circle r="5" fill="#f38ba8"/><circle cx="17" r="5" fill="#f9e2af"/><circle cx="34" r="5" fill="#a6e3a1"/>
+  </g>
+  <text x="84" y="32" class="blue">~/orbit</text>
+  <path d="M170 21l6 6-6 6" fill="none" stroke="#94e2d5" stroke-width="3"/>
+  <text x="188" y="32" class="green">d</text>
+  <text x="615" y="32" text-anchor="end" class="pink key" letter-spacing="2">COMMAND PALETTE</text>
+  <path d="M24 49H616" stroke="url(#rail)" stroke-width="2"/>
+  <path d="M318 63V183" stroke="#585b70"/>
+  <text x="32" y="79" class="muted">Search &gt; <tspan class="teal">Git</tspan></text>
+  <g class="selection">
+    <rect x="26" y="92" width="280" height="32" rx="5" fill="#393754"/>
+    <path d="M26 96v24" stroke="#cba6f7" stroke-width="3"/>
+    <path d="M36 102l6 6-6 6" stroke="#f5c2e7" stroke-width="2" fill="none"/>
+  </g>
+  <text x="54" y="114" class="teal">gst<tspan x="144" class="muted">Git status</tspan></text>
+  <text x="54" y="149" class="teal">glog<tspan x="144" class="muted">Git log</tspan></text>
+  <text x="54" y="184" class="teal">glogall<tspan x="144" class="muted">Full history</tspan></text>
+  <g class="status">
+    <text x="337" y="79" class="pink">Git Status</text>
+    <text x="337" y="114" class="green">## main</text>
+    <text x="348" y="145"><tspan fill="#f38ba8">M</tspan> README.md</text>
+    <text x="337" y="176"><tspan fill="#f38ba8">??</tspan> src/launch.ts</text>
+  </g>
+  <g class="log">
+    <text x="337" y="79" class="pink">Recent Commits</text>
+    <text x="337" y="114"><tspan class="peach">* f08cd23</tspan> Add launch</text>
+    <text x="337" y="145"><tspan class="peach">* ba601ec</tspan> Fix orbit</text>
+    <text x="337" y="176"><tspan class="peach">* 50e4df1</tspan> First flight</text>
+  </g>
+  <text x="25" y="229" class="key"><tspan class="teal">Alt-G</tspan> Git</text>
+  <text x="150" y="229" class="key"><tspan class="teal">Ctrl-/</tspan> Preview</text>
+  <text x="333" y="229" class="key"><tspan class="teal">Enter</tspan> Insert</text>
+  <text x="615" y="229" class="key" text-anchor="end"><tspan class="teal">Esc</tspan> Quit</text>
+</svg>
