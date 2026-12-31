@@ -1,6 +1,6 @@
-<svg id="still" xmlns="http://www.w3.org/2000/svg" width="1440" height="504" viewBox="0 0 720 252" role="img" aria-labelledby="title description">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" id="still" xmlns="http://www.w3.org/2000/svg" width="1440" height="504" viewBox="0 0 720 252" role="img" aria-labelledby="title description">
 <title id="title">Ultimate Dotfiles</title>
-<desc id="description">A cat watches an elevated train cross a neon city at sunset. The Ultimate Dotfiles wordmark glows over the skyline.</desc>
+<desc id="description">Neon letters light up over a sunset skyline as a train passes a rooftop cat.</desc>
 <defs>
 <linearGradient id="sky" x2="0" y2="1"><stop offset="0" stop-color="#11112a"/><stop offset="0.33" stop-color="#211d4b"/><stop offset="0.6" stop-color="#584089"/><stop offset="0.74" stop-color="#b36ebb"/><stop offset="0.84" stop-color="#ec8eab"/><stop offset="1" stop-color="#161935"/></linearGradient>
 <radialGradient id="ambient"><stop offset="0" stop-color="#ffb3bc" stop-opacity="0.65"/><stop offset="0.42" stop-color="#ed69b3" stop-opacity="0.48"/><stop offset="0.75" stop-color="#b956ca" stop-opacity="0.2"/><stop offset="1" stop-color="#9936bd" stop-opacity="0"/></radialGradient>
@@ -13,35 +13,23 @@
 <linearGradient id="word" x2="0" y2="1"><stop offset="0" stop-color="#fff6ff"/><stop offset="0.46" stop-color="#ebdcff"/><stop offset="0.47" stop-color="#dcd0ff"/><stop offset="0.68" stop-color="#bfc9ff"/><stop offset="1" stop-color="#89f3ed"/></linearGradient>
 <linearGradient id="slant"><stop offset="0" stop-color="#fa9bd8"/><stop offset="1" stop-color="#9979ed"/></linearGradient>
 <g id="type"><path transform="translate(0 0)" fill-rule="evenodd" d="M0 0H35L45 10V46L35 56H0ZM13 11V45H29L32 42V14L29 11Z"/><path transform="translate(50 0)" fill-rule="evenodd" d="M9 0H37L46 9V47L37 56H9L0 47V9ZM13 13V43L15 45H31L33 43V13L31 11H15Z"/><path transform="translate(101 0)" fill-rule="evenodd" d="M2 0H47L44 12H30V56H16V12H0Z"/><path transform="translate(153 0)" fill-rule="evenodd" d="M0 0H43L40 11H14V23H36V34H14V56H0Z"/><path transform="translate(200 0)" fill-rule="evenodd" d="M0 0H14V56H0Z"/><path transform="translate(219 0)" fill-rule="evenodd" d="M0 0H14V44H41L38 56H0Z"/><path transform="translate(263 0)" fill-rule="evenodd" d="M0 0H42L39 11H14V22H36V33H14V45H42L39 56H0Z"/><path transform="translate(310 0)" fill-rule="evenodd" d="M10 0H46L43 11H16L14 13V21L16 23H37L45 31V47L36 56H0L3 45H29L32 42V36L30 34H9L0 25V10Z"/></g>
+<filter id="neon" x="-25%" y="-80%" width="150%" height="260%" color-interpolation-filters="sRGB">
+  <feGaussianBlur stdDeviation="3.6"/>
+</filter>
+<linearGradient id="glint" x1="0" x2="1" y1="0" y2="0">
+  <stop stop-color="#f2ffff" stop-opacity="0"/>
+  <stop offset=".62" stop-color="#f2ffff" stop-opacity=".85"/>
+  <stop offset="1" stop-color="#f2ffff" stop-opacity="0"/>
+</linearGradient>
+<clipPath id="lettering"><use xlink:href="#type"/></clipPath>
 </defs>
 <style>
-  /* The README can also request a still frame from the embedding page. */
-  #still:target * { animation: none !important; }
-  @media (prefers-reduced-motion: no-preference) {
-    .night-train { animation: cross-bay 36s linear -13.2s infinite; }
-    @keyframes cross-bay {
-      0% { transform: translate(-365px, 0); }
-      50% { transform: translate(130px, 0); }
-      60% { transform: translate(229px, 4px); }
-      100% { transform: translate(625px, 4px); }
-    }
-
-    .shooting-star { animation: meteor 15s linear -0.5s infinite; }
-    @keyframes meteor {
-      0% { opacity: 0; transform: translate(92px, -40px); }
-      3% { opacity: 1; }
-      8%, 100% { opacity: 0; transform: translate(-55px, 24px); }
-    }
-
-    .tail { transform-origin: 6px -3px; animation: curl 9s ease-in-out infinite; }
-    @keyframes curl {
-      0%, 40%, 74%, 100% { transform: rotate(0deg); }
-      54% { transform: rotate(-14deg); }
-      65% { transform: rotate(4deg); }
-    }
-
-    .prompt { animation: breathe 3s ease-in-out infinite; }
-    @keyframes breathe { 50% { opacity: .6; } }
+  .poster { display: none }
+  #still:target .motion { display: none }
+  #still:target .poster { display: inline }
+  @media (prefers-reduced-motion: reduce) {
+    .motion { display: none }
+    .poster { display: inline }
   }
 </style>
 <rect x="0" y="0" width="720" height="252" fill="url(#sky)"/>
@@ -119,7 +107,9 @@
 <g transform="translate(315 57) scale(0.6)">
 <path fill="#b4befe" d="M0 -5L.8 -.8 4 0 .8 .8 0 5 -.8 .8 -4 0 -.8 -.8Z"/>
 </g>
-<g class="shooting-star">
+<g class="motion" opacity="0">
+<animateTransform attributeName="transform" type="translate" dur="14s" repeatCount="indefinite" values="92 -40;-55 24;-55 24" keyTimes="0;0.12;1"/>
+<animate attributeName="opacity" dur="14s" repeatCount="indefinite" calcMode="linear" values="0;1;0;0" keyTimes="0;0.038;0.12;1" />
 <path fill="#cba6f7" d="M310 49l97 -42 -93 43z" opacity="0.68"/>
 <g transform="translate(312 49) scale(0.7)">
 <path fill="#f5e0dc" d="M0 -5L.8 -.8 4 0 .8 .8 0 5 -.8 .8 -4 0 -.8 -.8Z"/>
@@ -1216,7 +1206,7 @@
 <path fill="#161831" d="M491 189h11l-4 5v15h-4v-15z"/>
 <path fill="#161831" d="M530 189h11l-4 5v15h-4v-15z"/>
 <path fill="#161831" d="M569 189h11l-4 5v15h-4v-15z"/>
-<g class="night-train">
+<defs><g id="train">
 <path fill="#ad85d0" d="M228 184v-9h108l13 7v2Z"/>
 <rect x="230" y="177" width="6" height="3" fill="#2c2058"/>
 <rect x="231" y="177" width="4" height="2" fill="#94e2d5"/>
@@ -1245,8 +1235,9 @@
 <rect x="228" y="182" width="117" height="1" fill="#f5c2e7"/>
 <path fill="#89dceb" d="M101 179H225V180H101ZM144 175H220V176H144Z" opacity="0.72"/>
 <circle cx="347" cy="182" r="13" fill="url(#aqua)"/>
-<rect x="346" y="181" width="2" height="2" fill="#89dceb"/>
-</g>
+<rect x="346" y="181" width="2" height="2" fill="#89dceb"/></g></defs>
+<use xlink:href="#train" class="poster" transform="translate(-36 0)"></use>
+<use xlink:href="#train" class="motion" ><animateTransform attributeName="transform" type="translate" dur="21s" begin="-6.9s" repeatCount="indefinite" values="-366 0;130 0;229 4;625 4" keyTimes="0;0.5;0.6;1"/></use>
 <path fill="#1b1636" d="M628 115v-6h12V115Z"/>
 <rect x="618" y="115" width="37" height="136" fill="#1b1636"/>
 <rect x="618" y="115" width="7" height="136" fill="#9989ef" opacity="0.12"/>
@@ -1309,7 +1300,9 @@
 <rect x="674" y="167" width="9" height="1" fill="#f5c2e7"/>
 <path fill="#14122c" d="M647 84h25v55h-25Z"/>
 <path fill="none" d="M649 86h21v51h-21Z" stroke="#f38ba8" stroke-width="1.2"/>
-<path class="prompt" fill="#94e2d5" d="M653 94l8 6 -8 6v-4l4 -2 -4 -3zM656 109h10v2h-10z"/>
+<defs><g id="terminal"><path fill="#94e2d5" d="M653 94l8 6 -8 6v-4l4 -2 -4 -3zM656 109h10v2h-10z"/></g></defs>
+<use xlink:href="#terminal" class="poster" ></use>
+<use xlink:href="#terminal" class="motion" ><animate attributeName="opacity" dur="3s" repeatCount="indefinite" calcMode="linear" values="1;0.45;1" keyTimes="0;0.5;1" /></use>
 <rect x="655" y="118" width="9" height="1" fill="#f5c2e7"/>
 <rect x="655" y="122" width="9" height="1" fill="#f5c2e7"/>
 <rect x="655" y="126" width="9" height="1" fill="#f5c2e7"/>
@@ -1350,10 +1343,11 @@
 <rect x="397" y="214" width="119" height="2" fill="#cba6f7"/>
 <path fill="none" d="M400 216v-30h50v29m-34 0v-29m17 0v-29" stroke="#0b0c1d" stroke-width="2"/>
 <g transform="translate(473 214) scale(1.14)">
-<g class="tail">
+<defs><g id="curl">
 <path fill="none" d="M6 -3c14 0 16 6 22 5s9 -6 6 -11" stroke="#0b0c1d" stroke-width="4" stroke-linecap="round"/>
-<path fill="none" d="M11 -4c9 0 13 6 17 5 4 -.6 6 -3 6 -5" stroke="#cba6f7" stroke-width="0.9"/>
-</g>
+<path fill="none" d="M11 -4c9 0 13 6 17 5 4 -.6 6 -3 6 -5" stroke="#cba6f7" stroke-width="0.9"/></g></defs>
+<use xlink:href="#curl" class="poster" ></use>
+<use xlink:href="#curl" class="motion" ><animateTransform attributeName="transform" type="rotate" dur="7s" repeatCount="indefinite" values="0 6 -3;0 6 -3;-15 6 -3;3 6 -3;0 6 -3;0 6 -3" keyTimes="0;0.25;0.47;0.61;0.75;1"/></use>
 <path fill="#0b0c1d" d="M-13 0v-4h2v-9h2v-5h2v-6h-3v-4h-1v-12h2l5 6h8l6 -6v14h-2v3h-2v6h2v4h2v10h2v3Z"/>
 <path fill="#f5c2e7" d="M-11 -40h2l5 6h8l6 -6v4l-5 4h-10l-5 -5v10h-1Z"/>
 <path fill="#89dceb" d="M-11 -28h2v3h2v2h-2v-1h-2ZM-7 -18h-2v5h-2v9h1v-9h2v-4h1Z"/>
@@ -1370,36 +1364,64 @@
 <rect x="684" y="238" width="9" height="1" fill="#f5c2e7"/>
 <path fill="none" d="M519 225Q590 257 690 176M520 222Q600 244 689 172" stroke="#0b0c1d" stroke-width="2"/>
 <g transform="translate(49 92) skewX(-11)">
+<defs><g id="halo"><use xlink:href="#type" stroke="#d585ff" stroke-width="3" fill="#d585ff" filter="url(#neon)"></use></g></defs>
+<use xlink:href="#halo" class="poster" opacity=".42"></use>
+<use xlink:href="#halo" class="motion" ><animate attributeName="opacity" dur="14s" repeatCount="indefinite" calcMode="linear" values="0.06;0.06;0.83;0.5;0.38;0.58;0.38;0.38;0.06" keyTimes="0;0.048;0.105;0.16;0.26;0.55;0.8;0.95;1" /></use>
 <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#type" x="4" y="6" fill="#12112b" stroke="#15132c" stroke-width="4"/>
 <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#type" x="2.7" y="4.3" fill="#9952ba"/>
 <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#type" x="1" y="2.2" fill="#6554b9"/>
-<use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#type" fill="url(#word)"/>
+<defs><g id="ink"><use xlink:href="#type" fill="url(#word)"></use></g></defs>
+<use xlink:href="#ink" class="poster" ></use>
+<use xlink:href="#ink" class="motion" ><animate attributeName="opacity" dur="14s" repeatCount="indefinite" calcMode="linear" values="0.18;0.18;0.56;0.43;1;1;0.18" keyTimes="0;0.045;0.072;0.086;0.12;0.96;1" /></use>
+<g class="motion" clip-path="url(#lettering)">
+  <g transform="skewX(-18)">
+    <rect x="-110" y="-3" width="92" height="65" fill="url(#glint)">
+      <animate attributeName="x" dur="14s" repeatCount="indefinite" calcMode="linear" values="-110;-110;415;415" keyTimes="0;0.125;0.256;1" />
+    </rect>
+  </g>
+</g>
 </g>
 <g transform="translate(55 69) skewX(-11)">
 <path fill="url(#slant)" d="M0 0h6v12h-6zM10 0h6v12h-6zM20 0h6v12h-6Z"/>
 <g transform="translate(40 0)">
-<path fill="none" d="M0 0V10L2 12H8L10 10V0" stroke="#f5c2e7" stroke-width="2.45" stroke-linejoin="bevel"/>
+<defs><g id="tube1"><path fill="none" d="M0 0V10L2 12H8L10 10V0" stroke="#f5c2e7" stroke-width="2.45" stroke-linejoin="bevel"/></g></defs>
+<use xlink:href="#tube1" class="poster" ></use>
+<use xlink:href="#tube1" class="motion" ><animate attributeName="opacity" dur="14s" repeatCount="indefinite" calcMode="linear" values="0.23;0.23;1;1;0.23" keyTimes="0;0.005;0.029;0.96;1" /></use>
 </g>
 <g transform="translate(62 0)">
-<path fill="none" d="M0 0V12H10" stroke="#f5c2e7" stroke-width="2.45" stroke-linejoin="bevel"/>
+<defs><g id="tube2"><path fill="none" d="M0 0V12H10" stroke="#f5c2e7" stroke-width="2.45" stroke-linejoin="bevel"/></g></defs>
+<use xlink:href="#tube2" class="poster" ></use>
+<use xlink:href="#tube2" class="motion" ><animate attributeName="opacity" dur="14s" repeatCount="indefinite" calcMode="linear" values="0.23;0.23;1;1;0.23" keyTimes="0;0.011;0.035;0.96;1" /></use>
 </g>
 <g transform="translate(84 0)">
-<path fill="none" d="M0 0H10M5 0V12" stroke="#f5c2e7" stroke-width="2.45" stroke-linejoin="bevel"/>
+<defs><g id="tube3"><path fill="none" d="M0 0H10M5 0V12" stroke="#f5c2e7" stroke-width="2.45" stroke-linejoin="bevel"/></g></defs>
+<use xlink:href="#tube3" class="poster" ></use>
+<use xlink:href="#tube3" class="motion" ><animate attributeName="opacity" dur="14s" repeatCount="indefinite" calcMode="linear" values="0.23;0.23;1;1;0.23" keyTimes="0;0.017;0.041;0.96;1" /></use>
 </g>
 <g transform="translate(106 0)">
-<path fill="none" d="M1 0H9M5 0V12M1 12H9" stroke="#f5c2e7" stroke-width="2.45" stroke-linejoin="bevel"/>
+<defs><g id="tube4"><path fill="none" d="M1 0H9M5 0V12M1 12H9" stroke="#f5c2e7" stroke-width="2.45" stroke-linejoin="bevel"/></g></defs>
+<use xlink:href="#tube4" class="poster" ></use>
+<use xlink:href="#tube4" class="motion" ><animate attributeName="opacity" dur="14s" repeatCount="indefinite" calcMode="linear" values="0.23;0.23;1;1;0.23" keyTimes="0;0.023;0.047;0.96;1" /></use>
 </g>
 <g transform="translate(128 0)">
-<path fill="none" d="M0 12V0L5 6L10 0V12" stroke="#f5c2e7" stroke-width="2.45" stroke-linejoin="bevel"/>
+<defs><g id="tube5"><path fill="none" d="M0 12V0L5 6L10 0V12" stroke="#f5c2e7" stroke-width="2.45" stroke-linejoin="bevel"/></g></defs>
+<use xlink:href="#tube5" class="poster" ></use>
+<use xlink:href="#tube5" class="motion" ><animate attributeName="opacity" dur="14s" repeatCount="indefinite" calcMode="linear" values="0.23;0.23;1;1;0.23" keyTimes="0;0.029;0.053;0.96;1" /></use>
 </g>
 <g transform="translate(150 0)">
-<path fill="none" d="M0 12V3L3 0H7L10 3V12M0 7H10" stroke="#f5c2e7" stroke-width="2.45" stroke-linejoin="bevel"/>
+<defs><g id="tube6"><path fill="none" d="M0 12V3L3 0H7L10 3V12M0 7H10" stroke="#f5c2e7" stroke-width="2.45" stroke-linejoin="bevel"/></g></defs>
+<use xlink:href="#tube6" class="poster" ></use>
+<use xlink:href="#tube6" class="motion" ><animate attributeName="opacity" dur="14s" repeatCount="indefinite" calcMode="linear" values="0.23;0.23;1;1;0.23" keyTimes="0;0.035;0.059;0.96;1" /></use>
 </g>
 <g transform="translate(172 0)">
-<path fill="none" d="M0 0H10M5 0V12" stroke="#f5c2e7" stroke-width="2.45" stroke-linejoin="bevel"/>
+<defs><g id="tube7"><path fill="none" d="M0 0H10M5 0V12" stroke="#f5c2e7" stroke-width="2.45" stroke-linejoin="bevel"/></g></defs>
+<use xlink:href="#tube7" class="poster" ></use>
+<use xlink:href="#tube7" class="motion" ><animate attributeName="opacity" dur="14s" repeatCount="indefinite" calcMode="linear" values="0.23;0.23;1;1;0.23" keyTimes="0;0.041;0.065;0.96;1" /></use>
 </g>
 <g transform="translate(194 0)">
-<path fill="none" d="M10 0H0V12H10M0 6H8" stroke="#f5c2e7" stroke-width="2.45" stroke-linejoin="bevel"/>
+<defs><g id="tube8"><path fill="none" d="M10 0H0V12H10M0 6H8" stroke="#f5c2e7" stroke-width="2.45" stroke-linejoin="bevel"/></g></defs>
+<use xlink:href="#tube8" class="poster" ></use>
+<use xlink:href="#tube8" class="motion" ><animate attributeName="opacity" dur="14s" repeatCount="indefinite" calcMode="linear" values="0.23;0.23;1;1;0.23" keyTimes="0;0.047;0.071;0.96;1" /></use>
 </g>
 <path fill="url(#slant)" d="M216 5H343L339 7H216Z M347 5H352L350 7H345Z M356 5H361L359 7H354Z"/>
 </g>
